@@ -1,0 +1,75 @@
+[
+    {
+        "id": "1",
+        "name": "Parag Parikh Flexi Cap Fund - Direct Plan",
+        "amc": "PPFAS Mutual Fund",
+        "category": "Equity",
+        "sub_category": "Flexi Cap",
+        "nav": 84.31,
+        "aum": 6500000000000,
+        "expense_ratio": 0.57,
+        "risk_rating": "Very High",
+        "rating": 5,
+        "inception_date": "2013-05-28",
+        "benchmark": "NIFTY 500 TRI",
+        "exit_load": "Exit load of 2% for redemption within 365 days, 1% for redemption within 730 days",
+        "min_sip": 1000,
+        "min_lumpsum": 1000,
+        "fund_manager": {
+            "name": "Rajeev Thakkar",
+            "experience_years": 22,
+            "managing_since": "2013-05-28",
+            "other_funds": [
+                "PPFAS Tax Saver Fund"
+            ]
+        }
+    },
+    {
+        "id": "2",
+        "name": "Mirae Asset Large Cap Fund - Direct Plan",
+        "amc": "Mirae Asset",
+        "category": "Equity",
+        "sub_category": "Large Cap",
+        "nav": 102.45,
+        "aum": 3800000000000,
+        "expense_ratio": 0.51,
+        "risk_rating": "Very High",
+        "rating": 4,
+        "inception_date": "2010-04-04",
+        "benchmark": "NIFTY 100 TRI",
+        "exit_load": "1% if redeemed within 1 year",
+        "min_sip": 1000,
+        "min_lumpsum": 5000,
+        "fund_manager": {
+            "name": "Gaurav Misra",
+            "experience_years": 18,
+            "managing_since": "2016-01-01",
+            "other_funds": [
+                "Mirae Asset Emerging Bluechip"
+            ]
+        }
+    },
+    {
+        "id": "3",
+        "name": "SBI Small Cap Fund - Direct Plan",
+        "amc": "SBI Funds",
+        "category": "Equity",
+        "sub_category": "Small Cap",
+        "nav": 148.22,
+        "aum": 2100000000000,
+        "expense_ratio": 0.68,
+        "risk_rating": "Very High",
+        "rating": 4,
+        "inception_date": "2009-09-09",
+        "benchmark": "BSE Small Cap TRI",
+        "exit_load": "1% if redeemed within 1 year",
+        "min_sip": 500,
+        "min_lumpsum": 5000,
+        "fund_manager": {
+            "name": "R. Srinivasan",
+            "experience_years": 20,
+            "managing_since": "2013-11-01",
+            "other_funds": []
+        }
+    }
+]

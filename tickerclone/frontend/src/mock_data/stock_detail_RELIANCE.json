@@ -1,0 +1,26 @@
+{
+    "symbol": "RELIANCE",
+    "name": "Reliance Industries Limited",
+    "exchange": "NSE",
+    "sector": "Oil & Gas",
+    "industry": "Petroleum Products",
+    "isin": "INE002A01018",
+    "cmp": 2680,
+    "change": -72.40,
+    "change_pct": -2.62,
+    "market_cap": 1813000000000,
+    "high52w": 3218.00,
+    "low52w": 2220.30,
+    "volume": 4800000,
+    "avg_volume": 4200000,
+    "about": "Reliance Industries Limited is India's largest private sector company with a diversified business spanning energy, petrochemicals, natural gas, retail, telecommunications, mass media, and textiles.",
+    "founded": 1966,
+    "headquarters": "Mumbai, Maharashtra",
+    "employees": 236000,
+    "website": "https://www.ril.com",
+    "badges": [
+        "Nifty 50",
+        "Sensex",
+        "F&O"
+    ]
+}

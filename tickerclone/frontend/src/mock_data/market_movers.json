@@ -1,0 +1,233 @@
+{
+    "top_gainers": [
+        {
+            "symbol": "BAJFINANCE",
+            "name": "Bajaj Finance",
+            "cmp": 7200,
+            "change": 216,
+            "change_pct": 3.09,
+            "volume": 1240000,
+            "market_cap": 433000000000
+        },
+        {
+            "symbol": "LTIM",
+            "name": "LTIMindtree",
+            "cmp": 5320,
+            "change": 148,
+            "change_pct": 2.86,
+            "volume": 820000,
+            "market_cap": 158000000000
+        },
+        {
+            "symbol": "INFY",
+            "name": "Infosys",
+            "cmp": 1510,
+            "change": 38,
+            "change_pct": 2.58,
+            "volume": 4200000,
+            "market_cap": 629000000000
+        },
+        {
+            "symbol": "HCLTECH",
+            "name": "HCL Technologies",
+            "cmp": 1640,
+            "change": 38,
+            "change_pct": 2.37,
+            "volume": 2100000,
+            "market_cap": 445000000000
+        },
+        {
+            "symbol": "WIPRO",
+            "name": "Wipro",
+            "cmp": 495,
+            "change": 10,
+            "change_pct": 2.06,
+            "volume": 3800000,
+            "market_cap": 260000000000
+        },
+        {
+            "symbol": "TECHM",
+            "name": "Tech Mahindra",
+            "cmp": 1320,
+            "change": 24,
+            "change_pct": 1.85,
+            "volume": 1600000,
+            "market_cap": 128000000000
+        },
+        {
+            "symbol": "SBIN",
+            "name": "State Bank of India",
+            "cmp": 785,
+            "change": 13,
+            "change_pct": 1.68,
+            "volume": 6400000,
+            "market_cap": 700000000000
+        },
+        {
+            "symbol": "ADANIENT",
+            "name": "Adani Enterprises",
+            "cmp": 2380,
+            "change": 36,
+            "change_pct": 1.53,
+            "volume": 1100000,
+            "market_cap": 271000000000
+        },
+        {
+            "symbol": "SUNPHARMA",
+            "name": "Sun Pharma",
+            "cmp": 1750,
+            "change": 24,
+            "change_pct": 1.39,
+            "volume": 1400000,
+            "market_cap": 421000000000
+        },
+        {
+            "symbol": "CIPLA",
+            "name": "Cipla",
+            "cmp": 1520,
+            "change": 19,
+            "change_pct": 1.27,
+            "volume": 960000,
+            "market_cap": 122000000000
+        }
+    ],
+    "top_losers": [
+        {
+            "symbol": "TATAMOTORS",
+            "name": "Tata Motors",
+            "cmp": 740,
+            "change": -28,
+            "change_pct": -3.65,
+            "volume": 3800000,
+            "market_cap": 247000000000
+        },
+        {
+            "symbol": "M&M",
+            "name": "Mahindra",
+            "cmp": 2640,
+            "change": -84,
+            "change_pct": -3.08,
+            "volume": 1400000,
+            "market_cap": 328000000000
+        },
+        {
+            "symbol": "RELIANCE",
+            "name": "Reliance",
+            "cmp": 2680,
+            "change": -72,
+            "change_pct": -2.62,
+            "volume": 4800000,
+            "market_cap": 1813000000000
+        },
+        {
+            "symbol": "TCS",
+            "name": "TCS",
+            "cmp": 3050,
+            "change": -68,
+            "change_pct": -2.18,
+            "volume": 2600000,
+            "market_cap": 1108000000000
+        },
+        {
+            "symbol": "ONGC",
+            "name": "ONGC",
+            "cmp": 248,
+            "change": -5,
+            "change_pct": -1.97,
+            "volume": 7200000,
+            "market_cap": 312000000000
+        },
+        {
+            "symbol": "NTPC",
+            "name": "NTPC",
+            "cmp": 350,
+            "change": -6,
+            "change_pct": -1.69,
+            "volume": 4100000,
+            "market_cap": 339000000000
+        },
+        {
+            "symbol": "POWERGRID",
+            "name": "Power Grid",
+            "cmp": 318,
+            "change": -5,
+            "change_pct": -1.55,
+            "volume": 3100000,
+            "market_cap": 219000000000
+        },
+        {
+            "symbol": "COALINDIA",
+            "name": "Coal India",
+            "cmp": 398,
+            "change": -6,
+            "change_pct": -1.48,
+            "volume": 2900000,
+            "market_cap": 246000000000
+        },
+        {
+            "symbol": "HDFCBANK",
+            "name": "HDFC Bank",
+            "cmp": 1720,
+            "change": -24,
+            "change_pct": -1.38,
+            "volume": 5300000,
+            "market_cap": 1303000000000
+        },
+        {
+            "symbol": "AXISBANK",
+            "name": "Axis Bank",
+            "cmp": 1120,
+            "change": -14,
+            "change_pct": -1.23,
+            "volume": 3200000,
+            "market_cap": 345000000000
+        }
+    ],
+    "most_active": [
+        {
+            "symbol": "RELIANCE",
+            "name": "Reliance",
+            "cmp": 2680,
+            "change": -72,
+            "change_pct": -2.62,
+            "volume": 4800000,
+            "market_cap": 1813000000000
+        },
+        {
+            "symbol": "TATAMOTORS",
+            "name": "Tata Motors",
+            "cmp": 740,
+            "change": -28,
+            "change_pct": -3.65,
+            "volume": 3800000,
+            "market_cap": 247000000000
+        },
+        {
+            "symbol": "INFY",
+            "name": "Infosys",
+            "cmp": 1510,
+            "change": 38,
+            "change_pct": 2.58,
+            "volume": 4200000,
+            "market_cap": 629000000000
+        },
+        {
+            "symbol": "TCS",
+            "name": "TCS",
+            "cmp": 3050,
+            "change": -68,
+            "change_pct": -2.18,
+            "volume": 2600000,
+            "market_cap": 1108000000000
+        },
+        {
+            "symbol": "HDFCBANK",
+            "name": "HDFC Bank",
+            "cmp": 1720,
+            "change": -24,
+            "change_pct": -1.38,
+            "volume": 5300000,
+            "market_cap": 1303000000000
+        }
+    ]
+}

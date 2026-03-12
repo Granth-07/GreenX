@@ -1,0 +1,154 @@
+[
+    {
+        "id": "pe",
+        "label": "P/E Ratio",
+        "category": "Valuation",
+        "type": "range",
+        "min": 0,
+        "max": 200,
+        "unit": "x"
+    },
+    {
+        "id": "pb",
+        "label": "P/B Ratio",
+        "category": "Valuation",
+        "type": "range",
+        "min": 0,
+        "max": 50,
+        "unit": "x"
+    },
+    {
+        "id": "ev_ebitda",
+        "label": "EV/EBITDA",
+        "category": "Valuation",
+        "type": "range",
+        "min": 0,
+        "max": 100,
+        "unit": "x"
+    },
+    {
+        "id": "dividend_yield",
+        "label": "Dividend Yield",
+        "category": "Valuation",
+        "type": "range",
+        "min": 0,
+        "max": 20,
+        "unit": "%"
+    },
+    {
+        "id": "roce",
+        "label": "ROCE",
+        "category": "Profitability",
+        "type": "range",
+        "min": -50,
+        "max": 100,
+        "unit": "%"
+    },
+    {
+        "id": "roe",
+        "label": "ROE",
+        "category": "Profitability",
+        "type": "range",
+        "min": -50,
+        "max": 100,
+        "unit": "%"
+    },
+    {
+        "id": "pat_margin",
+        "label": "PAT Margin",
+        "category": "Profitability",
+        "type": "range",
+        "min": -100,
+        "max": 100,
+        "unit": "%"
+    },
+    {
+        "id": "revenue_growth",
+        "label": "Revenue Growth",
+        "category": "Growth",
+        "type": "range",
+        "min": -100,
+        "max": 500,
+        "unit": "%"
+    },
+    {
+        "id": "pat_growth",
+        "label": "PAT Growth",
+        "category": "Growth",
+        "type": "range",
+        "min": -100,
+        "max": 1000,
+        "unit": "%"
+    },
+    {
+        "id": "market_cap",
+        "label": "Market Cap",
+        "category": "Size",
+        "type": "range",
+        "min": 0,
+        "max": 10000,
+        "unit": "Cr"
+    },
+    {
+        "id": "de_ratio",
+        "label": "D/E Ratio",
+        "category": "Debt",
+        "type": "range",
+        "min": 0,
+        "max": 20,
+        "unit": "x"
+    },
+    {
+        "id": "current_ratio",
+        "label": "Current Ratio",
+        "category": "Debt",
+        "type": "range",
+        "min": 0,
+        "max": 30,
+        "unit": "x"
+    },
+    {
+        "id": "sector",
+        "label": "Sector",
+        "category": "Category",
+        "type": "multiselect",
+        "options": [
+            "IT",
+            "Banking",
+            "NBFC",
+            "Pharma",
+            "Oil & Gas",
+            "Metals",
+            "Retail",
+            "Auto",
+            "FMCG",
+            "Cement",
+            "Infra",
+            "Telecom",
+            "Chemicals",
+            "Power"
+        ]
+    },
+    {
+        "id": "exchange",
+        "label": "Exchange",
+        "category": "Category",
+        "type": "select",
+        "options": [
+            "NSE",
+            "BSE"
+        ]
+    },
+    {
+        "id": "nifty50",
+        "label": "Nifty 50",
+        "category": "Index",
+        "type": "boolean"
+    },
+    {
+        "id": "fo_stock",
+        "label": "F&O Eligible",
+        "category": "Index",
+        "type": "boolean"
+    }
+]

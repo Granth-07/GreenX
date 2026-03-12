@@ -1,0 +1,47 @@
+{
+    "fund_id": "1",
+    "periods": [
+        {
+            "period": "1M",
+            "fund": -1.2,
+            "benchmark": -2.4,
+            "category_avg": -1.8
+        },
+        {
+            "period": "3M",
+            "fund": 0.8,
+            "benchmark": -1.2,
+            "category_avg": -0.4
+        },
+        {
+            "period": "6M",
+            "fund": 4.2,
+            "benchmark": 2.8,
+            "category_avg": 3.6
+        },
+        {
+            "period": "1Y",
+            "fund": 22.4,
+            "benchmark": 18.6,
+            "category_avg": 20.2
+        },
+        {
+            "period": "3Y",
+            "fund": 18.8,
+            "benchmark": 14.2,
+            "category_avg": 16.4
+        },
+        {
+            "period": "5Y",
+            "fund": 24.2,
+            "benchmark": 16.8,
+            "category_avg": 19.8
+        },
+        {
+            "period": "10Y",
+            "fund": 19.6,
+            "benchmark": 13.4,
+            "category_avg": 16.2
+        }
+    ]
+}

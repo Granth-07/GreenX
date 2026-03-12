@@ -1,0 +1,30 @@
+{
+    "total": 68,
+    "dimensions": [
+        {
+            "name": "Diversification",
+            "score": 12,
+            "max_score": 25,
+            "description": "Portfolio is overweight IT sector (42%). Consider adding FMCG, Pharma, or Infra."
+        },
+        {
+            "name": "Profitability",
+            "score": 18,
+            "max_score": 25,
+            "description": "Good mix of high-ROCE businesses. Average ROCE of holdings is 32%."
+        },
+        {
+            "name": "Valuation",
+            "score": 14,
+            "max_score": 25,
+            "description": "TCS is below its 200-day moving average. Monitor carefully."
+        },
+        {
+            "name": "Momentum",
+            "score": 24,
+            "max_score": 25,
+            "description": "Strong momentum. Most holdings above 50-day SMA."
+        }
+    ],
+    "last_updated": "2026-03-13T00:00:00Z"
+}

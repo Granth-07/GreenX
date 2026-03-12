@@ -1,0 +1,38 @@
+[
+    {
+        "symbol": "IRFC",
+        "name": "Indian Railway Finance",
+        "cmp": 186,
+        "high_or_low": "high",
+        "value_52w": 186,
+        "change_pct": 3.12,
+        "exchange": "NSE"
+    },
+    {
+        "symbol": "CAMS",
+        "name": "CAMS",
+        "cmp": 3840,
+        "high_or_low": "high",
+        "value_52w": 3840,
+        "change_pct": 1.84,
+        "exchange": "NSE"
+    },
+    {
+        "symbol": "TATAMOTORS",
+        "name": "Tata Motors",
+        "cmp": 740,
+        "high_or_low": "low",
+        "value_52w": 740,
+        "change_pct": -3.65,
+        "exchange": "NSE"
+    },
+    {
+        "symbol": "PAYTM",
+        "name": "One97 Communications",
+        "cmp": 480,
+        "high_or_low": "low",
+        "value_52w": 480,
+        "change_pct": -2.14,
+        "exchange": "NSE"
+    }
+]

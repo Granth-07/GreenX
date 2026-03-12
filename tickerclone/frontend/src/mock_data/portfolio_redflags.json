@@ -1,0 +1,31 @@
+[
+    {
+        "id": "1",
+        "severity": "high",
+        "category": "Concentration",
+        "title": "IT sector overweight",
+        "description": "IT stocks (TCS + Infosys) represent 42% of your portfolio. SEBI recommends <25% in any single sector.",
+        "affected_symbols": [
+            "TCS",
+            "INFY"
+        ]
+    },
+    {
+        "id": "2",
+        "severity": "medium",
+        "category": "Technical",
+        "title": "TCS below 200-day SMA",
+        "description": "TCS is trading ₹3,050 which is below the 200-day moving average of ₹3,180. Potential downtrend.",
+        "affected_symbols": [
+            "TCS"
+        ]
+    },
+    {
+        "id": "3",
+        "severity": "low",
+        "category": "Liquidity",
+        "title": "Low cash allocation",
+        "description": "Portfolio has 0% cash allocation. Consider keeping 5-10% in liquid funds for opportunities.",
+        "affected_symbols": []
+    }
+]

@@ -1,0 +1,49 @@
+version: "3.9"
+
+# Lightweight test stack — runs pytest and exits with the result code.
+# Usage:  docker compose -f docker-compose.test.yml up --exit-code-from test-runner
+
+volumes:
+  postgres_test_data:
+
+services:
+
+  postgres-test:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: tickerclone_test
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d tickerclone_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis-test:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  test-runner:
+    build:
+      context: ../../backend
+      dockerfile: ../infra/docker/Dockerfile.backend
+    command: ["pytest", "tests/", "-v", "--tb=short"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://user:password@postgres-test:5432/tickerclone_test
+      REDIS_URL: redis://redis-test:6379/0
+      CELERY_BROKER_URL: redis://redis-test:6379/1
+      JWT_SECRET: test_secret_minimum_32_characters_here
+      JWT_ACCESS_EXPIRE_MIN: 60
+      JWT_REFRESH_EXPIRE_DAYS: 7
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+      redis-test:
+        condition: service_healthy

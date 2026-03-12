@@ -1,0 +1,54 @@
+# ── Environment & Secrets ─────────────────────────────────
+.env
+*.env.local
+*.env.*.local
+
+# ── Node / Frontend ────────────────────────────────────────
+node_modules/
+dist/
+build/
+.vite/
+frontend/.env.local
+
+# ── Python / Backend ───────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+backend/.env
+
+# ── Database ───────────────────────────────────────────────
+*.db
+*.sqlite3
+
+# ── Docker ─────────────────────────────────────────────────
+.docker/
+
+# ── Logs ───────────────────────────────────────────────────
+*.log
+logs/
+temp/
+
+# ── OS ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Alembic ────────────────────────────────────────────────
+backend/app/db/migrations/versions/*.pyc

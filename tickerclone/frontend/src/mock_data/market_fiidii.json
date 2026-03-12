@@ -1,0 +1,65 @@
+[
+    {
+        "date": "2026-03-13",
+        "fii_buy": 4820,
+        "fii_sell": 6240,
+        "fii_net": -1420,
+        "dii_buy": 5180,
+        "dii_sell": 3840,
+        "dii_net": 1340
+    },
+    {
+        "date": "2026-03-12",
+        "fii_buy": 5120,
+        "fii_sell": 5680,
+        "fii_net": -560,
+        "dii_buy": 4920,
+        "dii_sell": 3960,
+        "dii_net": 960
+    },
+    {
+        "date": "2026-03-11",
+        "fii_buy": 5640,
+        "fii_sell": 4820,
+        "fii_net": 820,
+        "dii_buy": 4280,
+        "dii_sell": 4120,
+        "dii_net": 160
+    },
+    {
+        "date": "2026-03-10",
+        "fii_buy": 6120,
+        "fii_sell": 5380,
+        "fii_net": 740,
+        "dii_buy": 4080,
+        "dii_sell": 4540,
+        "dii_net": -460
+    },
+    {
+        "date": "2026-03-09",
+        "fii_buy": 4680,
+        "fii_sell": 6820,
+        "fii_net": -2140,
+        "dii_buy": 5640,
+        "dii_sell": 3880,
+        "dii_net": 1760
+    },
+    {
+        "date": "2026-03-06",
+        "fii_buy": 3840,
+        "fii_sell": 7120,
+        "fii_net": -3280,
+        "dii_buy": 6820,
+        "dii_sell": 3640,
+        "dii_net": 3180
+    },
+    {
+        "date": "2026-03-05",
+        "fii_buy": 4180,
+        "fii_sell": 6480,
+        "fii_net": -2300,
+        "dii_buy": 6120,
+        "dii_sell": 3820,
+        "dii_net": 2300
+    }
+]

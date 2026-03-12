@@ -1,0 +1,49 @@
+[
+    {
+        "id": "wl1",
+        "name": "Watchlist 1",
+        "items": [
+            {
+                "symbol": "RELIANCE",
+                "name": "Reliance Industries",
+                "cmp": 2680,
+                "change_pct": -2.62,
+                "market_cap": "₹18.1L Cr"
+            },
+            {
+                "symbol": "TCS",
+                "name": "TCS",
+                "cmp": 3050,
+                "change_pct": -2.18,
+                "market_cap": "₹11.1L Cr"
+            },
+            {
+                "symbol": "HDFCBANK",
+                "name": "HDFC Bank",
+                "cmp": 1720,
+                "change_pct": -1.38,
+                "market_cap": "₹13.0L Cr"
+            }
+        ]
+    },
+    {
+        "id": "wl2",
+        "name": "Growth Picks",
+        "items": [
+            {
+                "symbol": "BAJFINANCE",
+                "name": "Bajaj Finance",
+                "cmp": 7200,
+                "change_pct": 3.09,
+                "market_cap": "₹4.3L Cr"
+            },
+            {
+                "symbol": "LTIM",
+                "name": "LTIMindtree",
+                "cmp": 5320,
+                "change_pct": 2.86,
+                "market_cap": "₹1.6L Cr"
+            }
+        ]
+    }
+]

@@ -1,0 +1,92 @@
+[
+    {
+        "symbol": "RELIANCE",
+        "name": "Reliance Industries",
+        "exchange": "NSE",
+        "sector": "Oil & Gas",
+        "cmp": 2680,
+        "change_pct": -2.62,
+        "market_cap": 1813000000000
+    },
+    {
+        "symbol": "TCS",
+        "name": "Tata Consultancy",
+        "exchange": "NSE",
+        "sector": "IT",
+        "cmp": 3050,
+        "change_pct": -2.18,
+        "market_cap": 1108000000000
+    },
+    {
+        "symbol": "HDFCBANK",
+        "name": "HDFC Bank",
+        "exchange": "NSE",
+        "sector": "Banking",
+        "cmp": 1720,
+        "change_pct": -1.38,
+        "market_cap": 1303000000000
+    },
+    {
+        "symbol": "INFY",
+        "name": "Infosys",
+        "exchange": "NSE",
+        "sector": "IT",
+        "cmp": 1510,
+        "change_pct": 2.58,
+        "market_cap": 629000000000
+    },
+    {
+        "symbol": "BAJFINANCE",
+        "name": "Bajaj Finance",
+        "exchange": "NSE",
+        "sector": "NBFC",
+        "cmp": 7200,
+        "change_pct": 3.09,
+        "market_cap": 433000000000
+    },
+    {
+        "symbol": "ICICIBANK",
+        "name": "ICICI Bank",
+        "exchange": "NSE",
+        "sector": "Banking",
+        "cmp": 1280,
+        "change_pct": -0.82,
+        "market_cap": 900000000000
+    },
+    {
+        "symbol": "SBIN",
+        "name": "State Bank of India",
+        "exchange": "NSE",
+        "sector": "Banking",
+        "cmp": 785,
+        "change_pct": 1.68,
+        "market_cap": 700000000000
+    },
+    {
+        "symbol": "WIPRO",
+        "name": "Wipro",
+        "exchange": "NSE",
+        "sector": "IT",
+        "cmp": 495,
+        "change_pct": 2.06,
+        "market_cap": 260000000000
+    },
+    {
+        "symbol": "SUNPHARMA",
+        "name": "Sun Pharma",
+        "exchange": "NSE",
+        "sector": "Pharma",
+        "cmp": 1750,
+        "change_pct": 1.39,
+        "market_cap": 421000000000
+    },
+    {
+        "symbol": "TATAMOTORS",
+        "name": "Tata Motors",
+        "exchange": "NSE",
+        "sector": "Auto",
+        "cmp": 740,
+        "change_pct": -3.65,
+        "market_cap": 247000000000
+    }
+]

@@ -1,0 +1,68 @@
+{
+    "by_sector": [
+        {
+            "label": "IT",
+            "value": 378500,
+            "pct": 42.3
+        },
+        {
+            "label": "Banking",
+            "value": 344000,
+            "pct": 38.4
+        },
+        {
+            "label": "NBFC",
+            "value": 216000,
+            "pct": 24.1
+        },
+        {
+            "label": "Oil & Gas",
+            "value": 268000,
+            "pct": 30.0
+        }
+    ],
+    "by_market_cap": [
+        {
+            "label": "Large Cap",
+            "value": 1006500,
+            "pct": 94.4
+        },
+        {
+            "label": "Mid Cap",
+            "value": 0,
+            "pct": 0
+        },
+        {
+            "label": "Small Cap",
+            "value": 0,
+            "pct": 0
+        }
+    ],
+    "by_stock": [
+        {
+            "label": "HDFCBANK",
+            "value": 344000,
+            "pct": 24.1
+        },
+        {
+            "label": "BAJFINANCE",
+            "value": 216000,
+            "pct": 15.2
+        },
+        {
+            "label": "INFY",
+            "value": 226500,
+            "pct": 15.9
+        },
+        {
+            "label": "RELIANCE",
+            "value": 268000,
+            "pct": 18.8
+        },
+        {
+            "label": "TCS",
+            "value": 152500,
+            "pct": 10.7
+        }
+    ]
+}

@@ -1,0 +1,157 @@
+{
+    "score": 38,
+    "zone": "Fear",
+    "description": "Market participants are in fear zone. Historically, fear zones have offered better risk-reward for long-term investors.",
+    "history": [
+        {
+            "date": "2026-03-13",
+            "score": 38,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-03-12",
+            "score": 41,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-03-11",
+            "score": 45,
+            "zone": "Neutral"
+        },
+        {
+            "date": "2026-03-10",
+            "score": 44,
+            "zone": "Neutral"
+        },
+        {
+            "date": "2026-03-09",
+            "score": 39,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-03-06",
+            "score": 35,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-03-05",
+            "score": 33,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-03-04",
+            "score": 30,
+            "zone": "Extreme Fear"
+        },
+        {
+            "date": "2026-03-03",
+            "score": 28,
+            "zone": "Extreme Fear"
+        },
+        {
+            "date": "2026-02-28",
+            "score": 32,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-02-27",
+            "score": 36,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-02-26",
+            "score": 40,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-02-25",
+            "score": 43,
+            "zone": "Neutral"
+        },
+        {
+            "date": "2026-02-24",
+            "score": 47,
+            "zone": "Neutral"
+        },
+        {
+            "date": "2026-02-20",
+            "score": 52,
+            "zone": "Greed"
+        },
+        {
+            "date": "2026-02-19",
+            "score": 55,
+            "zone": "Greed"
+        },
+        {
+            "date": "2026-02-18",
+            "score": 60,
+            "zone": "Greed"
+        },
+        {
+            "date": "2026-02-17",
+            "score": 63,
+            "zone": "Greed"
+        },
+        {
+            "date": "2026-02-14",
+            "score": 58,
+            "zone": "Greed"
+        },
+        {
+            "date": "2026-02-13",
+            "score": 54,
+            "zone": "Greed"
+        },
+        {
+            "date": "2026-02-12",
+            "score": 50,
+            "zone": "Greed"
+        },
+        {
+            "date": "2026-02-11",
+            "score": 48,
+            "zone": "Neutral"
+        },
+        {
+            "date": "2026-02-10",
+            "score": 46,
+            "zone": "Neutral"
+        },
+        {
+            "date": "2026-02-07",
+            "score": 44,
+            "zone": "Neutral"
+        },
+        {
+            "date": "2026-02-06",
+            "score": 42,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-02-05",
+            "score": 40,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-02-04",
+            "score": 38,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-02-03",
+            "score": 35,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-01-30",
+            "score": 33,
+            "zone": "Fear"
+        },
+        {
+            "date": "2026-01-29",
+            "score": 31,
+            "zone": "Extreme Fear"
+        }
+    ]
+}

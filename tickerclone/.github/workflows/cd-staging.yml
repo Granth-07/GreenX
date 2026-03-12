@@ -1,0 +1,108 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-push:
+    name: Build & Push Docker Images
+    runs-on: ubuntu-latest
+    environment: staging
+    outputs:
+      image_tag: ${{ github.sha }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.DOCKER_REGISTRY }}
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build & push backend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./tickerclone/backend
+          file: ./tickerclone/infra/docker/Dockerfile.backend
+          push: true
+          tags: |
+            ${{ vars.DOCKER_REGISTRY }}/tickerclone-backend:${{ github.sha }}
+            ${{ vars.DOCKER_REGISTRY }}/tickerclone-backend:staging-latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build & push frontend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./tickerclone/frontend
+          file: ./tickerclone/infra/docker/Dockerfile.frontend
+          push: true
+          tags: |
+            ${{ vars.DOCKER_REGISTRY }}/tickerclone-frontend:${{ github.sha }}
+            ${{ vars.DOCKER_REGISTRY }}/tickerclone-frontend:staging-latest
+          build-args: |
+            VITE_API_BASE_URL=${{ vars.STAGING_API_URL }}
+            VITE_DEMO_MODE=false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-staging:
+    name: Deploy to Staging Server
+    runs-on: ubuntu-latest
+    environment: staging
+    needs: build-and-push
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USER }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          script: |
+            set -e
+            cd /opt/tickerclone
+
+            # Pull new images
+            echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" \
+              --password-stdin ${{ vars.DOCKER_REGISTRY }}
+            docker pull ${{ vars.DOCKER_REGISTRY }}/tickerclone-backend:${{ github.sha }}
+            docker pull ${{ vars.DOCKER_REGISTRY }}/tickerclone-frontend:${{ github.sha }}
+
+            # Tag for compose to pick up
+            docker tag ${{ vars.DOCKER_REGISTRY }}/tickerclone-backend:${{ github.sha }} tickerclone-backend:current
+            docker tag ${{ vars.DOCKER_REGISTRY }}/tickerclone-frontend:${{ github.sha }} tickerclone-frontend:current
+
+            # Migrate database (runs inside the new backend image)
+            docker run --rm --env-file .env \
+              tickerclone-backend:current alembic upgrade head
+
+            # Restart services
+            export DEPLOY_SHA=${{ github.sha }}
+            export DOCKER_REGISTRY=${{ vars.DOCKER_REGISTRY }}
+            bash infra/scripts/deploy.sh
+
+      - name: Post-deploy health check
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USER }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          script: |
+            HEALTH_HOST=localhost bash /opt/tickerclone/infra/scripts/healthcheck.sh || {
+              echo "Health check failed — triggering rollback"
+              PREV_SHA=$(cat /opt/tickerclone/.prev_sha) \
+                DOCKER_REGISTRY=${{ vars.DOCKER_REGISTRY }} \
+                bash /opt/tickerclone/infra/scripts/rollback.sh
+              exit 1
+            }
+            # Save current SHA as prev for next rollback
+            echo "${{ github.sha }}" > /opt/tickerclone/.prev_sha

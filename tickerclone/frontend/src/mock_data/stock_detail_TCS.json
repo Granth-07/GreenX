@@ -1,0 +1,27 @@
+{
+    "symbol": "TCS",
+    "name": "Tata Consultancy Services Limited",
+    "exchange": "NSE",
+    "sector": "IT",
+    "industry": "IT Services & Consulting",
+    "isin": "INE467B01029",
+    "cmp": 3050,
+    "change": -68.0,
+    "change_pct": -2.18,
+    "market_cap": 1108000000000,
+    "high52w": 4592.25,
+    "low52w": 2939.00,
+    "volume": 2600000,
+    "avg_volume": 2100000,
+    "about": "Tata Consultancy Services is an Indian multinational technology company headquartered in Mumbai. It is a subsidiary of the Tata Group and operates in 150 locations across 46 countries.",
+    "founded": 1968,
+    "headquarters": "Mumbai, Maharashtra",
+    "employees": 612000,
+    "website": "https://www.tcs.com",
+    "badges": [
+        "Nifty 50",
+        "Sensex",
+        "F&O",
+        "Dividend King"
+    ]
+}

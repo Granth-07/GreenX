@@ -1,0 +1,67 @@
+[
+    {
+        "rank": 1,
+        "symbol": "TCS",
+        "name": "Tata Consultancy Services",
+        "sector": "IT",
+        "cmp": 3050,
+        "change_pct": -2.18,
+        "market_cap": 1108000000000,
+        "pe": 32.1,
+        "pb": 12.4,
+        "roce": 55.4,
+        "roe": 48.2
+    },
+    {
+        "rank": 2,
+        "symbol": "HDFCBANK",
+        "name": "HDFC Bank",
+        "sector": "Banking",
+        "cmp": 1720,
+        "change_pct": -1.38,
+        "market_cap": 1303000000000,
+        "pe": 18.7,
+        "pb": 2.8,
+        "roce": 16.8,
+        "roe": 16.5
+    },
+    {
+        "rank": 3,
+        "symbol": "INFY",
+        "name": "Infosys",
+        "sector": "IT",
+        "cmp": 1510,
+        "change_pct": 2.58,
+        "market_cap": 629000000000,
+        "pe": 28.3,
+        "pb": 8.4,
+        "roce": 38.1,
+        "roe": 33.6
+    },
+    {
+        "rank": 4,
+        "symbol": "BAJFINANCE",
+        "name": "Bajaj Finance",
+        "sector": "NBFC",
+        "cmp": 7200,
+        "change_pct": 3.09,
+        "market_cap": 433000000000,
+        "pe": 31.2,
+        "pb": 6.8,
+        "roce": 13.6,
+        "roe": 22.4
+    },
+    {
+        "rank": 5,
+        "symbol": "ONGC",
+        "name": "Oil & Natural Gas Corp",
+        "sector": "Oil & Gas",
+        "cmp": 248,
+        "change_pct": -1.97,
+        "market_cap": 312000000000,
+        "pe": 5.2,
+        "pb": 0.7,
+        "roce": 13.8,
+        "roe": 13.2
+    }
+]
