@@ -13,15 +13,20 @@ services:
     image: postgres:15-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: tickerclone
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
+      POSTGRES_DB: ${POSTGRES_DB:-tickerclone}
+      POSTGRES_USER: ${POSTGRES_USER:-user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports:
-      - "5432:5432"
+      - "5432:5432"          # internal only — remove in prod
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U user -d tickerclone"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-user} -d ${POSTGRES_DB:-tickerclone}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -31,7 +36,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "6379:6379"          # internal only — remove in prod
     volumes:
       - redis_data:/data
     healthcheck:
@@ -40,20 +45,33 @@ services:
       timeout: 3s
       retries: 5
 
-  # ── FastAPI Backend ───────────────────────────────────────────────────────────
+  # ── FastAPI Backend (runs migrations before starting) ─────────────────────────
   backend:
     build:
       context: ../../backend
       dockerfile: ../infra/docker/Dockerfile.backend
     restart: unless-stopped
+    # FIX 1: Run Alembic migrations then start Uvicorn
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn main:app --host 0.0.0.0 --port 8000"
     environment:
-      DATABASE_URL: postgresql+asyncpg://user:password@postgres:5432/tickerclone
-      REDIS_URL: redis://redis:6379/0
-      CELERY_BROKER_URL: redis://redis:6379/1
-      JWT_SECRET: dev_secret_change_in_production_required_32chars
-      JWT_ACCESS_EXPIRE_MIN: 60
-      JWT_REFRESH_EXPIRE_DAYS: 7
-      VITE_DEMO_MODE: "true"
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://user:password@postgres:5432/tickerclone}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      CELERY_BROKER_URL: ${CELERY_BROKER_URL:-redis://redis:6379/1}
+      JWT_SECRET: ${JWT_SECRET:-dev_secret_change_in_production_required_32chars}
+      JWT_ACCESS_EXPIRE_MIN: ${JWT_ACCESS_EXPIRE_MIN:-60}
+      JWT_REFRESH_EXPIRE_DAYS: ${JWT_REFRESH_EXPIRE_DAYS:-7}
+      VITE_DEMO_MODE: ${VITE_DEMO_MODE:-true}
+      MARKET_DATA_BASE_URL: ${MARKET_DATA_BASE_URL:-http://nse-api-khaki.vercel.app:5000}
+    env_file:
+      - ../../.env
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # FIX 3: Correct healthcheck dependency — postgres must be healthy first
     depends_on:
       postgres:
         condition: service_healthy
@@ -64,9 +82,10 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-    # Only expose internally — nginx is the public entrypoint
-    expose:
-      - "8000"
+      start_period: 30s     # give migrations time to finish before first probe
+    # FIX 4: Expose backend on host port 8000 (for direct dev access)
+    ports:
+      - "8000:8000"
 
   # ── Celery Worker ─────────────────────────────────────────────────────────────
   celery:
@@ -76,9 +95,18 @@ services:
     restart: unless-stopped
     command: ["celery", "-A", "app.tasks.celery_app", "worker", "--loglevel=info", "--concurrency=2"]
     environment:
-      DATABASE_URL: postgresql+asyncpg://user:password@postgres:5432/tickerclone
-      REDIS_URL: redis://redis:6379/0
-      CELERY_BROKER_URL: redis://redis:6379/1
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://user:password@postgres:5432/tickerclone}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      CELERY_BROKER_URL: ${CELERY_BROKER_URL:-redis://redis:6379/1}
+      MARKET_DATA_BASE_URL: ${MARKET_DATA_BASE_URL:-http://nse-api-khaki.vercel.app:5000}
+    env_file:
+      - ../../.env
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # FIX 3: celery only needs redis to be healthy (postgres is accessed via tasks)
     depends_on:
       postgres:
         condition: service_healthy
@@ -90,18 +118,50 @@ services:
       timeout: 10s
       retries: 3
 
+  # ── FIX 2: One-shot seed service — runs seed_demo.py once then exits ──────────
+  db-seed:
+    build:
+      context: ../../backend
+      dockerfile: ../infra/docker/Dockerfile.backend
+    restart: "no"            # run once and exit
+    command: >
+      sh -c "python /seeds/seed_demo.py"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://user:password@postgres:5432/tickerclone}
+    env_file:
+      - ../../.env
+    volumes:
+      - ../../seeds:/seeds:ro
+    depends_on:
+      backend:
+        condition: service_healthy  # wait for migrations to finish first
+
   # ── React Frontend (built + served by nginx) ───────────────────────────────────
   frontend:
     build:
       context: ../../frontend
       dockerfile: ../infra/docker/Dockerfile.frontend
       args:
-        VITE_API_BASE_URL: /api
-        VITE_DEMO_MODE: "true"
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+        VITE_DEMO_MODE: ${VITE_DEMO_MODE:-true}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     restart: unless-stopped
+    # FIX 4: Expose frontend on port 5173 (Vite dev convention)
+    ports:
+      - "5173:80"
+    # FIX 3: frontend waits for backend to be healthy
     depends_on:
       backend:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:80"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 
   # ── nginx Reverse Proxy (public entrypoint) ────────────────────────────────────
   nginx:
@@ -111,6 +171,11 @@ services:
       - "80:80"
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     depends_on:
       frontend:
         condition: service_healthy
